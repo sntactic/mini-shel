@@ -53,7 +53,33 @@ typedef struct KhaShell{
 }	KhaShell;
 
 
+Token		*tokeniser(const char *line);
+void		free_tokens(Token *tokens);
+
+Commande	*construire_commandes(const Token *tokens);
+void		free_commands(Commande *cmds);
+
+char		*resoudre_venv(const char *token, char **env);
+void		remplacer_venv(Commande *cmd, char **env);
+
+int			executer(Commande *cmds, KhaShell *shell);
+int			run_simple(Commande *cmd, KhaShell *shell);
+int			run_multiple(Commande *cmds, KhaShell *shell);
+int			gerer_redirections(Commande *cmd);
+
+int			is_builtin(const char *cmd_name);
+int			executer_builtin(Commande *cmd, KhaShell *shell);
+int			builtin_cd(char **args, KhaShell *shell);
+int			builtin_exit(char **args, KhaShell *shell);
+int			builtin_help(void);
+
+void		signals_init(KhaShell *shell);
+void		gerer_signals(int sig);
 
 
+void		liberer_tableau(char **arr);
+char		*dupliquer_str(const char *s);
+void		afficher_erreur(const char *context, const char *msg);
+int			compter_mots(const char *line);
 
 #endif
