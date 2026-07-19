@@ -1,7 +1,6 @@
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-
 # include <stdio.h>
 # include <stdlib.h>
 # include <string.h>
@@ -13,11 +12,9 @@
 # include <sys/wait.h>
 # include <sys/stat.h>
 
-
 # define PROMPT "kha_shell# "
 # define TRUE   1
 # define FALSE  0
-
 
 typedef enum TokenType{
 	MOT,
@@ -80,6 +77,7 @@ void		gerer_signals(int sig);
 void		liberer_tableau(char **arr);
 char		*dupliquer_str(const char *s);
 void		afficher_erreur(const char *context, const char *msg);
+char		*traduire_erreur(int code);
 int			compter_mots(const char *line);
 
 #endif
