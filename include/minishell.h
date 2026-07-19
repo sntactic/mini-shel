@@ -77,6 +77,7 @@ void		gerer_signals(int sig);
 void		liberer_tableau(char **arr);
 char		*dupliquer_str(const char *s);
 void		afficher_erreur(const char *context, const char *msg);
+void		afficher_erreur_commande(const char *cmd_name, int code);
 char		*traduire_erreur(int code);
 int			compter_mots(const char *line);
 
